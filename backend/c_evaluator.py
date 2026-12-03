@@ -181,7 +181,8 @@ return 0;
 
     "Recursion Logic": """#include <stdio.h>
 int factorial(int n) {
-if (n <= 1) return 1;
+if (n <= 1) 
+return 1;
 return n * factorial(n - 1);
 }
 int main() {
@@ -274,7 +275,26 @@ def normalize_c(line: str) -> str:
     # keywords and case are kept, so `b = a;` vs `b = temp;` or `print` vs
     # `printf` count as bugs.
     return re.sub(r'\s+', '', line)
+def normalize_c_code(code: str) -> tuple:
+    """Ignore formatting whitespace while preserving C tokens and strings."""
+    token_pattern = re.compile(
+        r'"(?:\\.|[^"\\])*"'       # String literals
+        r'|\'(?:\\.|[^\'\\])*\''  # Character literals
+        r'|//[^\n]*'               # Single-line comments
+        r'|/\*[\s\S]*?\*/'         # Multi-line comments
+        r'|[A-Za-z_]\w*'           # Identifiers
+        r'|\d+(?:\.\d+)?'          # Numbers
+        r'|==|!=|<=|>=|&&|\|\||\+\+|--|->|[^\s]' 
+    )
 
+    tokens = []
+    for match in re.finditer(token_pattern, code):
+        token = match.group()
+        if token.startswith("//") or token.startswith("/*"):
+            continue
+        tokens.append(token.strip())
+
+    return tuple(tokens)
 
 
 def merge_braces_with_lines(lines):
@@ -447,22 +467,19 @@ def check_code_line_by_line_c(student_code: str, topic: str, attempts: int):
     # progress = int((correct_count / total_lines) * 100)
     # success = correct_count == total_lines
     
-    progress = int((correct_count / total_lines) * 100)
+        format_match = (
+        normalize_c_code(student_code)
+        == normalize_c_code(correct_code)
+    )
 
-
-    # logic_success = run_test_cases_c(topic, student_code)
-
-    # success = (correct_count == total_lines) or logic_success
-    
-    success = correct_count == total_lines
-
+    success = format_match
 
     if success:
-        if correct_count == total_lines:
-            message = "🎉 Code debugged successfully!"
-        else:
-            message = "🎉 Logic correct! Code works even if structure differs."
+        progress = 100
+        wrong_lines = []
+        message = "🎉 Code debugged successfully!"
     else:
+        progress = int((correct_count / total_lines) * 100)
         message = f"❌ Some lines are still incorrect. ({correct_count}/{total_lines} fixed)"
 
     return success, message, progress, wrong_lines
