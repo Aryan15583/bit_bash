@@ -26,7 +26,7 @@ function matchedCorrectLines(topic, code, language) {
   const { lang, hashes } = hashesFor(topic, language);
   if (!hashes) return { matched: new Set(), studentCount: 0, correctCount: 0 };
 
-  const student = linesOf(code).map((line) => normalizeLine(line, lang));
+  const student = linesOf(code, lang).map((line) => normalizeLine(line, lang));
   const n = student.length;
   const m = hashes.length;
   const same = (j, i) => fingerprint(`${lang}|${topic}|${i}`, student[j]) === hashes[i];

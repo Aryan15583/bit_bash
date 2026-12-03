@@ -202,7 +202,7 @@ export default function PlayerEntry() {
                 <input
                   value={className}
                   onChange={(e) => setClassName(e.target.value)}
-                  placeholder="e.g. TE-A"
+                  placeholder="e.g. TYIT"
                   maxLength={40}
                 />
               </label>
