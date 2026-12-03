@@ -5,7 +5,7 @@ import './Welcome.css'
 
 const LANGUAGES = [
   { id: "python", glyph: ">>>", name: "Python", meta: "Debug Python 3 programs" },
-  { id: "c", glyph: "#include", name: "C", meta: "Debug C programs built with gcc" },
+  { id: "c", glyph: "#include", name: "C", meta: "Debug C 3 programs" },
 ];
 
 function Welcome() {

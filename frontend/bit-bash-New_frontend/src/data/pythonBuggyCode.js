@@ -1,11 +1,11 @@
 export const PYTHON_BUGGY_CODE = {
     /* ================= EASY ================= */
 
-"Star Pattern": `
-row = 3
+    "Star Pattern": `
+rows = 3
 for i in range(rows)
-    for j in range(row):
-        if i = j
+    for j in range(rows):
+        if i = j:
             print('#', end='')
         else
             print('*', end='')
@@ -114,8 +114,8 @@ else
 `,
 
   "Sum Of Array Elements": `
-arr = list(map(int, input('Enter array elements: ').split()))
-print('Array:', arr)
+arr = list(map(int, input('Enter array elements: ').split())
+print('Array:' arr)
 total = 0
 for num in arr
     total = total + num

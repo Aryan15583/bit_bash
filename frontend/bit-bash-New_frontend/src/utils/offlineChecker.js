@@ -45,9 +45,21 @@ export function fingerprint(salt, normalized) {
   const b = fnv1a(bytes, (0x01000193 ^ 0x5bd1e995) >>> 0).toString(16).padStart(8, "0");
   return a + b;
 }
-
+function normalizeCLines(code) {
+  return String(code || "")
+    .trim()
+    .split(/\r\n|\r|\n/)
+    .flatMap((line) =>
+      line.replace(/([{}])/g, "\n$1\n")
+        .split("\n")
+        .map((part) => part.trim())
+        .filter(Boolean)
+    );
+}
 // Same as the server: strip the whole code, drop blank lines, rstrip each
-export function linesOf(code) {
+export function linesOf(code, language = "python") {
+  if (language === "c") return normalizeCLines(code);
+
   return String(code || "")
     .trim()
     .split(/\r\n|\r|\n/)
@@ -78,7 +90,7 @@ export function checkOffline(topic, code, language = "python") {
     };
   }
 
-  const student = linesOf(code);
+  const student = linesOf(code, lang);
   let correct = 0;
   const wrongLines = [];
 

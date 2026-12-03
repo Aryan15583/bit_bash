@@ -51,8 +51,15 @@ def fingerprint(salt: str, normalized: str) -> str:
     return f"{fnv1a(data, 0x811C9DC5):08x}{fnv1a(data, 0x01000193 ^ 0x5BD1E995):08x}"
 
 
-def lines_of(code: str):
-    return [ln.rstrip() for ln in code.strip().splitlines() if ln.strip()]
+def lines_of(code: str, language: str):
+    lines = []
+    for line in code.strip().splitlines():
+        if language == "c":
+            parts = re.sub(r"([{}])", r"\n\1\n", line).splitlines()
+            lines.extend(part.strip() for part in parts if part.strip())
+        elif line.strip():
+            lines.append(line.rstrip())
+    return lines
 
 
 def build(refs: dict, language: str) -> dict:
@@ -60,7 +67,7 @@ def build(refs: dict, language: str) -> dict:
     for topic, code in refs.items():
         out[topic] = [
             fingerprint(f"{language}|{topic}|{i}", normalize(line, language))
-            for i, line in enumerate(lines_of(code))
+            for i, line in enumerate(lines_of(code, language))
         ]
     return out
 

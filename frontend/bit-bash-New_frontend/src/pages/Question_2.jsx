@@ -201,11 +201,9 @@ useEffect(() => {
   };
 
   const unlockDebug = () => {
-    setAssemblyCompleted(true);
-    setStage("python-q2", "debug");
-    // straight on to debugging after a short "assembled" moment
-    setTimeout(() => setPhase((p) => (p === "assembly" ? "debug" : p)), 1200);
-  };
+  setAssemblyCompleted(true);
+  setStage("python-q2", "assembled");
+};
 
   /*const handleDebugSuccess = () => {
   updateScore(100);

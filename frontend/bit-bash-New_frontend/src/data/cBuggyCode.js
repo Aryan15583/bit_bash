@@ -18,7 +18,7 @@ int main() {
 int num;
 printf("Enter an number: ");
 scanf("%d", &num);
-if (num % 2 = 0) 
+if (num % 2 = 0){ 
 printf("Even\\n");
 } else {
 print("Odd\\n");

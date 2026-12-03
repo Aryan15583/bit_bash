@@ -115,11 +115,9 @@ export default function Question_2() {
   };
 
   const unlockDebug = () => {
-    setAssemblyCompleted(true);
-    setStage("c-q2", "debug");
-    // straight on to debugging after a short "assembled" moment
-    setTimeout(() => setPhase((p) => (p === "assembly" ? "debug" : p)), 1200);
-  };
+  setAssemblyCompleted(true);
+  setStage("c-q2", "assembled");
+};
 
   const onTimeUp = () => {
     timerRef.current?.stop();
